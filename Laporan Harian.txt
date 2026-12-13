@@ -1,0 +1,24 @@
+procedure laporanHarian(in data : list of Kendaraan)
+kamus
+    i, jumlahMasuk, jumlahKeluar : integer
+    totalPendapatan, rataRata    : real
+algoritma
+    jumlahMasuk <- panjang(data)
+    jumlahKeluar <- 0
+    totalPendapatan <- 0
+
+    for i <- 0 to panjang(data) - 1 do
+        if data[i].status == false then
+            jumlahKeluar <- jumlahKeluar + 1
+            totalPendapatan <- totalPendapatan + data[i].biaya
+        endif
+    endfor
+
+    if jumlahKeluar > 0 then
+        rataRata <- totalPendapatan / jumlahKeluar
+    else
+        rataRata <- 0
+    endif
+
+    output(jumlahMasuk, jumlahKeluar, jumlahMasuk - jumlahKeluar, totalPendapatan, rataRata)
+endprocedure

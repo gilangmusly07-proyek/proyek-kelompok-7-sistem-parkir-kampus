@@ -1,0 +1,19 @@
+[
+  {
+    "plat": "B4022BWU",
+    "jenis": "motor",
+    "tanggal_masuk": "2026-11-30",
+    "masuk": {
+      "jam": 9,
+      "menit": 30
+    },
+    "tanggal_keluar": "2026-11-30",
+    "keluar": {
+      "jam": 20,
+      "menit": 30
+    },
+    "durasi_jam": 11,
+    "biaya": 22000,
+    "sudah_keluar": true
+  }
+]

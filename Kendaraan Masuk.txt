@@ -1,0 +1,31 @@
+procedure kendaraanMasuk(in/out data : list of Kendaraan)
+kamus
+    k : Kendaraan
+algoritma
+    input(k.plat)
+    if k.plat == "" then
+        output("Nomor plat tidak boleh kosong.")
+        return
+    endif
+
+    if cariParkirAktif(data, k.plat) != -1 then
+        output("Kendaraan masih tercatat sedang parkir.")
+        return
+    endif
+
+    input(k.jenis)
+    if (k.jenis != "motor") and (k.jenis != "mobil") then
+        output("Jenis kendaraan tidak valid.")
+        return
+    endif
+
+    input(k.jamMasuk.jam, k.jamMasuk.menit)
+    if not validasiWaktu(k.jamMasuk) then
+        output("Waktu masuk tidak valid.")
+        return
+    endif
+
+    k.status <- true
+    tambahElemen(data, k)
+    output("Kendaraan berhasil masuk.")
+endprocedure

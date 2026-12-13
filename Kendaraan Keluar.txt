@@ -1,0 +1,34 @@
+procedure kendaraanKeluar(in/out data : list of Kendaraan)
+kamus
+    plat   : string
+    keluar : Waktu
+    idx    : integer
+    durasi : integer
+    biaya  : real
+algoritma
+    input(plat)
+    idx <- cariParkirAktif(data, plat)
+    if idx == -1 then
+        output("Kendaraan tidak ditemukan atau sudah keluar.")
+        return
+    endif
+
+    output(data[idx].jenis, data[idx].jamMasuk)
+    input(keluar.jam, keluar.menit)
+    if not validasiWaktu(keluar) then
+        output("Waktu keluar tidak valid.")
+        return
+    endif
+
+    if keMenit(keluar) < keMenit(data[idx].jamMasuk) then
+        output("Waktu keluar tidak boleh lebih awal daripada waktu masuk.")
+        return
+    endif
+
+    durasi, biaya <- hitungBiaya(data[idx].jenis, data[idx].jamMasuk, keluar)
+    data[idx].jamKeluar <- keluar
+    data[idx].biaya <- biaya
+    data[idx].status <- false
+
+    output(data[idx].plat, data[idx].jenis, data[idx].jamMasuk, keluar, durasi, biaya)
+endprocedure

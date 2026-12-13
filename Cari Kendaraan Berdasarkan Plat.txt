@@ -1,0 +1,24 @@
+procedure cariKendaraan(in data : list of Kendaraan)
+kamus
+    plat      : string
+    i         : integer
+    ditemukan : boolean
+algoritma
+    input(plat)
+    ditemukan <- false
+
+    for i <- 0 to panjang(data) - 1 do
+        if data[i].plat == plat then
+            ditemukan <- true
+            if data[i].status == true then
+                output(data[i].plat, data[i].jenis, data[i].jamMasuk, "Masih Parkir")
+            else
+                output(data[i].plat, data[i].jenis, data[i].jamMasuk, data[i].jamKeluar, data[i].biaya, "Sudah Keluar")
+            endif
+        endif
+    endfor
+
+    if not ditemukan then
+        output("Kendaraan tidak ditemukan.")
+    endif
+endprocedure

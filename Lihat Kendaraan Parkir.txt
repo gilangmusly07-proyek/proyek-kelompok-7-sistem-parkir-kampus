@@ -1,0 +1,16 @@
+procedure lihatKendaraan(in data : list of Kendaraan)
+kamus
+    i, count : integer
+algoritma
+    count <- 0
+    for i <- 0 to panjang(data) - 1 do
+        if data[i].status == true then
+            count <- count + 1
+            output(count, data[i].plat, data[i].jenis, data[i].jamMasuk)
+        endif
+    endfor
+
+    if count == 0 then
+        output("Tidak ada kendaraan yang sedang parkir saat ini.")
+    endif
+endprocedure

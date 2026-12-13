@@ -1,0 +1,27 @@
+program SistemManajemenParkirKampus
+kamus
+    data    : list of Kendaraan
+    pilihan : integer
+
+algoritma
+    repeat
+        menuUtama()
+        pilihan <- bacaAngka("Pilih menu (1-6): ")
+
+        if pilihan == 1 then
+            kendaraanMasuk(data)
+        else if pilihan == 2 then
+            kendaraanKeluar(data)
+        else if pilihan == 3 then
+            cariKendaraan(data)
+        else if pilihan == 4 then
+            lihatKendaraan(data)
+        else if pilihan == 5 then
+            laporanHarian(data)
+        else if pilihan == 6 then
+            output("Program selesai. Terima kasih.")
+        else
+            output("Pilihan tidak valid. Silakan pilih angka 1 sampai 6.")
+        endif
+    until pilihan == 6
+endprogram
